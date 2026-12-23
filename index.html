@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LABEL</title>
+  <meta name="description" content="A private birthday page made for Kaviya B." />
+  <meta property="og:title" content="LABEL" />
+  <meta property="og:description" content="A private birthday page made for Kaviya B." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-gated">
+  <!-- Password Gate Screen -->
+  <div id="password-gate" class="gate-screen" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-orb gate-orb-1" aria-hidden="true"></div>
+    <div class="gate-orb gate-orb-2" aria-hidden="true"></div>
+
+    <form id="gate-form" class="gate-card card" autocomplete="off">
+      <div class="gate-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+      </div>
+      <span class="eyebrow">theOnlyOne</span>
+      <h1 id="gate-title" class="gate-title">Private Page</h1>
+      <p class="gate-subtitle">Enter the password to open Kaviya B's 20th birthday page.</p>
+
+      <div class="gate-field">
+        <input
+          id="gate-input"
+          class="gate-input"
+          type="password"
+          inputmode="text"
+          placeholder="Enter password"
+          aria-label="Password"
+          required
+        />
+        <button id="gate-eye" class="gate-eye" type="button" aria-label="Show password">
+          Show
+        </button>
+      </div>
+
+      <p id="gate-hint" class="gate-hint">Hint: You-Me-The Bench</p>
+      <p id="gate-error" class="gate-error hidden" role="alert">Wrong password — try again!</p>
+
+      <button type="submit" class="btn btn-primary full-w">Enter</button>
+    </form>
+  </div>
+
+  <!-- Confetti layer triggered when candle is blown out -->
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Minimal top bar -->
+  <header class="top-bar">
+    <div class="brand-mark">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>For Kaviya B</span>
+    </div>
+    <span class="brand-sub">theOnlyOne</span>
+  </header>
+
+  <main class="page">
+    <!-- 1. Countdown / Birthday Mode Banner (at the top) -->
+    <section class="section reveal" id="countdown-section">
+      <div class="section-head">
+        <h2 id="countdown-heading">Countdown to Jan 02</h2>
+        <span class="status-chip" id="mode-chip">Waiting</span>
+      </div>
+
+      <!-- Countdown tiles (shown before Jan 02) -->
+      <div class="countdown-grid" id="countdown-grid" role="timer" aria-live="polite">
+        <div class="time-tile card">
+          <span class="time-num" id="cd-days">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-tile card">
+          <span class="time-num" id="cd-hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-tile card">
+          <span class="time-num" id="cd-mins">00</span>
+          <span class="time-label">Mins</span>
+        </div>
+        <div class="time-tile card">
+          <span class="time-num" id="cd-secs">00</span>
+          <span class="time-label">Secs</span>
+        </div>
+      </div>
+
+      <!-- Birthday banner (automatically shown on Jan 02!) -->
+      <div class="birthday-banner card hidden" id="birthday-banner">
+        <div class="birthday-banner-badge">Today is Jan 02</div>
+        <h3>It's officially your 20th!</h3>
+        <p>Your cake candle is lit and your secret letter is ready to open below.</p>
+      </div>
+    </section>
+
+    <!-- 2. Hero Banner -->
+    <section class="hero card reveal" id="hero">
+      <div class="hero-ornament hero-ornament-1" aria-hidden="true"></div>
+      <div class="hero-ornament hero-ornament-2" aria-hidden="true"></div>
+      <span class="eyebrow" id="hero-eyebrow">January 02 &bull; Turning 20</span>
+      <h1 class="hero-title" id="hero-title">Happy 20th<br />Kaviya B</h1>
+      <p class="hero-subtitle" id="hero-subtitle">
+        A quiet little corner made just for your special day.
+      </p>
+      <div class="hero-actions">
+        <a href="#cake-section" class="btn btn-primary" id="hero-cta">See Your Cake</a>
+        <a href="#letter-section" class="btn btn-soft">Secret Letter</a>
+      </div>
+    </section>
+
+    <!-- 3. Designed Virtual Cake (one candle, unlocks on Jan 02) -->
+    <section class="section reveal" id="cake-section">
+      <div class="section-head">
+        <h2>Birthday Cake</h2>
+        <span class="status-chip" id="cake-chip">Unlocks Jan 02</span>
+      </div>
+
+      <div class="card cake-card" id="cake-card">
+        <p class="cake-caption" id="cake-caption">
+          Come back on January 02 to light your candle and make a wish.
+        </p>
+
+        <div class="cake-stage">
+          <svg
+            id="cake-svg"
+            viewBox="0 0 220 176"
+            class="cake-svg"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Forest green and oat cream birthday cake with one candle"
+          >
+            <!-- Soft pedestal shadow -->
+            <ellipse cx="110" cy="162" rx="70" ry="7" fill="#C9BDA8" opacity="0.52" />
+
+            <!-- Pedestal stand -->
+            <rect x="95" y="146" width="30" height="13" rx="3" fill="#EAE2D3" stroke="#C9BDA8" stroke-width="1.2" />
+            <ellipse cx="110" cy="159" rx="38" ry="5.5" fill="#E2D8C6" stroke="#C9BDA8" stroke-width="1.2" />
+            <ellipse cx="110" cy="143" rx="76" ry="9.5" fill="#FFFFFF" stroke="#C9BDA8" stroke-width="1.5" />
+
+            <!-- Bottom tier: Rich Forest Green -->
+            <path d="M44 106 L176 106 L176 139 C176 144.5 146 149 110 149 C74 149 44 144.5 44 139 Z" fill="#1E4D3B" />
+            <!-- Subtle vertical buttercream grooves -->
+            <path
+              d="M56 109 L56 142 M72 110 L72 145 M90 111 L90 147 M110 111 L110 147 M130 111 L130 147 M148 110 L148 145 M164 109 L164 142"
+              stroke="#2D6952"
+              stroke-width="1.6"
+              opacity="0.72"
+            />
+
+            <!-- Upper rim cream pearls -->
+            <g fill="#F6F1E7">
+              <circle cx="51" cy="106" r="3.6" /><circle cx="62" cy="106" r="3.6" /><circle cx="73" cy="106" r="3.6" />
+              <circle cx="147" cy="106" r="3.6" /><circle cx="158" cy="106" r="3.6" /><circle cx="169" cy="106" r="3.6" />
+            </g>
+
+            <!-- Bottom pearl trim -->
+            <g fill="#E8DFCE">
+              <circle cx="48" cy="141" r="3.1" /><circle cx="60" cy="144" r="3.1" /><circle cx="73" cy="145.5" r="3.1" />
+              <circle cx="86" cy="146.5" r="3.1" /><circle cx="98" cy="147.2" r="3.1" /><circle cx="110" cy="147.5" r="3.1" />
+              <circle cx="122" cy="147.2" r="3.1" /><circle cx="134" cy="146.5" r="3.1" /><circle cx="147" cy="145.5" r="3.1" />
+              <circle cx="160" cy="144" r="3.1" /><circle cx="172" cy="141" r="3.1" />
+            </g>
+
+            <!-- Eucalyptus leaf sprig & gold pearls on bottom tier -->
+            <path d="M56 134 Q72 122 86 113" stroke="#A7C2B1" stroke-width="1.6" fill="none" stroke-linecap="round" />
+            <ellipse cx="66" cy="126" rx="6" ry="3.4" transform="rotate(-35 66 126)" fill="#7CA08A" />
+            <ellipse cx="75" cy="120" rx="6" ry="3.4" transform="rotate(-24 75 120)" fill="#8FB19C" />
+            <ellipse cx="69" cy="133" rx="5.5" ry="3.1" transform="rotate(10 69 133)" fill="#6C917A" />
+            <circle cx="79" cy="128" r="2.4" fill="#C4A46B" />
+            <circle cx="62" cy="136" r="2.1" fill="#C4A46B" />
+
+            <!-- Top tier: Warm Oat Cream -->
+            <path d="M64 72 L156 72 L156 104 C156 109 135 112 110 112 C85 112 64 109 64 104 Z" fill="#FAF6EE" stroke="#DDD3C0" stroke-width="1.2" />
+
+            <!-- Eucalyptus ganache drips -->
+            <path
+              d="M64 72 C64 65 156 65 156 72 L156 79 C152 79 150 89 146 89 C142 89 139 78 135 78 C131 78 128 94 123 94 C118 94 115 80 110 80 C105 80 102 89 97 89 C92 89 89 78 84 78 C79 78 77 92 72 92 C68 92 66 80 64 80 Z"
+              fill="#7CA08A"
+            />
+            <ellipse cx="110" cy="70.5" rx="46" ry="7" fill="#90B29D" />
+
+            <!-- Gold & ivory sugar beads -->
+            <circle cx="82" cy="71.5" r="2.2" fill="#C4A46B" />
+            <circle cx="96" cy="68.5" r="1.9" fill="#FFFFFF" />
+            <circle cx="123" cy="69" r="2.2" fill="#C4A46B" />
+            <circle cx="139" cy="71.5" r="1.9" fill="#FFFFFF" />
+
+            <!-- Botanical leaves on top right -->
+            <ellipse cx="136" cy="67" rx="6.5" ry="3.2" transform="rotate(-18 136 67)" fill="#1E4D3B" />
+            <ellipse cx="144" cy="69.5" rx="6" ry="3" transform="rotate(14 144 69.5)" fill="#2F6A53" />
+
+            <!-- Single elegant candle -->
+            <ellipse cx="110" cy="69" rx="7.5" ry="2.4" fill="#1E4D3B" opacity="0.2" />
+            <rect x="105" y="40" width="10" height="29" rx="3" fill="#FFFFFF" stroke="#C9BDA8" stroke-width="1" />
+            <path d="M105 47 L115 51 M105 55 L115 59 M105 63 L115 67" stroke="#1E4D3B" stroke-width="2.1" opacity="0.78" />
+            <!-- Wick -->
+            <line x1="110" y1="40" x2="110" y2="33" stroke="#3B3A36" stroke-width="1.8" stroke-linecap="round" />
+
+            <!-- Flame (active on Jan 02 until blown out) -->
+            <g id="candle-flame-wrap" class="hidden">
+              <circle cx="110" cy="23" r="19" fill="#E6B65C" opacity="0.22" class="flame-halo" />
+              <g id="candle-flame" class="flame-group" style="cursor:pointer;">
+                <path d="M110 9 C117 19 117.5 27 110 33 C102.5 27 103 19 110 9 Z" fill="#E2A441" />
+                <path d="M110 17 C113.2 22.5 113.5 27.5 110 31.5 C106.5 27.5 106.8 22.5 110 17 Z" fill="#FFF3C7" />
+              </g>
+            </g>
+
+            <!-- Smoke puff (shown briefly when blown out) -->
+            <g id="candle-smoke" class="hidden">
+              <circle cx="110" cy="29" r="3.8" fill="#C9BDA8" />
+              <circle cx="114" cy="22" r="4.8" fill="#D8CEBC" />
+              <circle cx="107" cy="17" r="3.2" fill="#E5DCCB" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="cake-controls" id="cake-controls">
+          <button id="blow-btn" class="btn btn-primary" type="button" disabled>
+            Unlocks on Jan 02
+          </button>
+          <button id="mic-btn" class="btn btn-soft hidden" type="button">
+            Use Mic to Blow
+          </button>
+        </div>
+        <p class="cake-note" id="cake-note">
+          Unlocks automatically at 12:00 AM on January 02.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. Four-Photo Memory Gallery (locked until Jan 02, 12:00 AM) -->
+    <section class="section reveal" id="gallery-section">
+      <div class="section-head">
+        <h2>How could someone possibly be this badass</h2>
+        <span class="status-chip" id="gallery-chip">Unlocks Jan 02</span>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <figure class="photo-card card is-locked">
+          <div class="photo-frame" id="photo-slot-1">
+            <img src="images/photo1.jpg" alt="Kaviya B - The One" class="memory-img" loading="lazy" />
+            <div class="photo-lock-overlay" aria-hidden="true">
+              <span class="lock-circle">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                </svg>
+              </span>
+              <span class="ph-title">Locked until Jan 02</span>
+              <span class="ph-sub">Opens at 12:00 AM</span>
+            </div>
+          </div>
+          <figcaption class="photo-caption">The One</figcaption>
+        </figure>
+
+        <figure class="photo-card card is-locked">
+          <div class="photo-frame" id="photo-slot-2">
+            <img src="images/photo2.jpg" alt="Kaviya B - The One, Once Again" class="memory-img" loading="lazy" />
+            <div class="photo-lock-overlay" aria-hidden="true">
+              <span class="lock-circle">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                </svg>
+              </span>
+              <span class="ph-title">Locked until Jan 02</span>
+              <span class="ph-sub">Opens at 12:00 AM</span>
+            </div>
+          </div>
+          <figcaption class="photo-caption">The One, Once Again</figcaption>
+        </figure>
+
+        <figure class="photo-card card is-locked">
+          <div class="photo-frame" id="photo-slot-3">
+            <img src="images/photo3.jpg" alt="She With Him" class="memory-img" style="object-position: center 30%;" loading="lazy" />
+            <div class="photo-lock-overlay" aria-hidden="true">
+              <span class="lock-circle">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                </svg>
+              </span>
+              <span class="ph-title">Locked until Jan 02</span>
+              <span class="ph-sub">Opens at 12:00 AM</span>
+            </div>
+          </div>
+          <figcaption class="photo-caption">She With Him</figcaption>
+        </figure>
+
+        <figure class="photo-card card is-locked">
+          <div class="photo-frame" id="photo-slot-4">
+            <img src="images/photo4.jpg" alt="She With Him, Once Again" class="memory-img" style="object-position: center 78%;" loading="lazy" />
+            <div class="photo-lock-overlay" aria-hidden="true">
+              <span class="lock-circle">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                </svg>
+              </span>
+              <span class="ph-title">Locked until Jan 02</span>
+              <span class="ph-sub">Opens at 12:00 AM</span>
+            </div>
+          </div>
+          <figcaption class="photo-caption">She With Him, Once Again</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. Secret Sealed Letter -->
+    <section class="section reveal" id="letter-section">
+      <div class="section-head">
+        <h2>A Secret Letter</h2>
+        <span class="status-chip" id="letter-chip">Unlocks Jan 02</span>
+      </div>
+
+      <div class="card letter-box is-locked" id="letter-box">
+        <div class="envelope-warning" id="envelope-warning">
+          Should not open if ur not her
+        </div>
+        <p class="letter-intro" id="letter-intro">
+          This secret letter stays sealed until January 02.
+        </p>
+
+        <div class="envelope-stage">
+          <div class="envelope" id="envelope" role="button" tabindex="-1" aria-disabled="true" aria-expanded="false" aria-label="Secret birthday letter locked until Jan 02">
+            <div class="env-back"></div>
+
+            <div class="env-card">
+              <span class="env-card-label">For Kaviya B</span>
+              <span class="env-card-snippet">Tap to read the full note</span>
+            </div>
+
+            <svg viewBox="0 0 280 172" class="env-front-folds" aria-hidden="true">
+              <path d="M0 0 L140 94 L0 172 Z" fill="#EAE1D2" stroke="#CFC2AE" stroke-width="1" />
+              <path d="M280 0 L140 94 L280 172 Z" fill="#EAE1D2" stroke="#CFC2AE" stroke-width="1" />
+              <path d="M0 172 L140 82 L280 172 Z" fill="#F6F1E7" stroke="#CFC2AE" stroke-width="1" />
+            </svg>
+
+            <svg viewBox="0 0 280 100" class="env-flap" aria-hidden="true">
+              <path d="M0 0 L140 94 L280 0 Z" fill="#E3D7C4" stroke="#C6B8A1" stroke-width="1" />
+            </svg>
+
+            <span class="wax-seal" aria-hidden="true">20</span>
+          </div>
+        </div>
+
+        <div class="letter-actions">
+          <button id="open-letter-btn" class="btn btn-primary" type="button" disabled>
+            Unlocks on Jan 02
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Made with care for <strong>Kaviya B</strong> &bull; Jan 02
+    </footer>
+  </main>
+
+  <!-- Full-screen mobile-friendly letter reader modal -->
+  <div class="modal-backdrop hidden" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span class="eyebrow">Secret Birthday Letter</span>
+        <button id="close-modal-btn" class="icon-close" type="button" aria-label="Close letter">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h3 id="modal-title" class="modal-heading">Dear Kaviya B,</h3>
+        <div id="secret-message-text" class="modal-message">
+          <p>
+            wishing you the happiest birthday solid 20 yaayeee.... i wish you'll be having the most beautiful and the happiest days from today....
+          </p>
+          <p>
+            im really grateful for having you and i'll always be there for you... no matter what happens, you're the best... THE REAL BESTTTT than everyone.
+          </p>
+          <p>
+            you will be more happier from 2027, And am wishing i could be a part of it. so yeahhhh always be happy no matter what happens, and thats how my baby should be...
+          </p>
+          <p>
+            many more happy returns of the dayyyyy babyyyyyy.
+          </p>
+        </div>
+        <div class="modal-signoff">
+          <span class="signoff-label">Always here for you</span>
+          <strong id="sender-name">Happy 20th Birthday</strong>
+        </div>
+      </div>
+      <button id="fold-letter-btn" class="btn btn-soft full-w" type="button">
+        Fold Letter Back Inside
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
